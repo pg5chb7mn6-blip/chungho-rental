@@ -12,7 +12,7 @@
   "구글_서치콘솔_인증코드": "sr6Pkz-lkM3rLSOIht3UVmTxBy6ks8sU-6e6qiN4Jzc",
   "_추적": "GA4 측정 ID(G-XXXXXXXXXX)와 네이버 애널리틱스 ID를 넣으면 tools/apply_config.py 가 모든 페이지 <head>에 추적 스크립트를 삽입합니다. 비워두면 아무것도 삽입하지 않습니다.",
   "ga4_measurement_id": "",
-  "naver_analytics_id": "",
+  "naver_analytics_id": "317d4b36b6bc04",
   "kakao_channel": "https://open.kakao.com/o/suMB3nEh",
   "naver_blog_url": "",
   "naver_place_url": "",

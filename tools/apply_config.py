@@ -44,9 +44,9 @@ def analytics_block(cfg):
         )
     if na:
         parts.append(
-            '<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>\n'
+            '<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>\n'
             '<script type="text/javascript">if(!wcs_add)var wcs_add={};'
-            f'wcs_add["wa"]="{na}";if(window.wcs){{wcs.inflow();wcs_do();}}</script>'
+            f'wcs_add["wa"]="{na}";if(window.wcs){{wcs_do();}}</script>'
         )
     parts.append(END)
     return "\n".join(parts) + "\n"
