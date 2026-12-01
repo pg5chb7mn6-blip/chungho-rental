@@ -1368,6 +1368,14 @@ el('printBtn').onclick=()=>{
   el('tlist').style.display='block'; window.print();
 };
 el('kakaoBtn').href = KAKAO_CHANNEL;
+/* 방문 분석용 이벤트 (개인정보는 보내지 않음) */
+function track(n,pr){ try{ if(window.gtag) gtag('event',n,pr||{}); }catch(_){} }
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+  var h=a.getAttribute('href')||'';
+  if(h.indexOf('open.kakao.com')>-1) track('kakao_click',{link_location:a.id||a.className||'link'});
+  else if(h.indexOf('tel:')===0) track('phone_click');
+});
 el('sendBtn').onclick=async()=>{
   const name=el('fName').value.trim(), phone=el('fPhone').value.trim(),
         memo=el('fMemo').value.trim(), agree=el('fAgree').checked;
@@ -1385,6 +1393,7 @@ el('sendBtn').onclick=async()=>{
     if(!FORM_ENDPOINT) throw new Error('endpoint');
     await fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',
       headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    track('generate_lead',{form:'consult'});
     el('okmsg').style.display='block';
     el('okmsg').innerHTML='<b>신청이 접수되었습니다.</b><br>담당자가 확인 후 남겨주신 연락처로 연락드리겠습니다.';
     el('fName').value=el('fPhone').value=el('fMemo').value=''; el('fAgree').checked=false;
