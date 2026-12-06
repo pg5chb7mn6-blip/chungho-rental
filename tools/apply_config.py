@@ -21,13 +21,35 @@ BEGIN = "<!-- analytics:begin -->"
 END = "<!-- analytics:end -->"
 
 
+# 이 저장소에 함께 올라가 있는 내부 전용 페이지(다른 업무용 대시보드·조회 도구·디자인 시안).
+# 추적 스크립트를 넣으면 통계가 섞이고, 일부는 자바스크립트 문자열 안의 </head> 가 깨져 화면이 망가진다.
+INTERNAL_DIRS = {"dash-r6w2m", "yusang-x4k9p", "jandi-q7m2x", "design"}
+INTERNAL_FILES = {"admin.html"}
+
+
+def is_internal(path, text=None):
+    """내부 전용 페이지인가. 목록에 없어도 noindex 페이지는 내부용으로 본다(404 제외)."""
+    rel = os.path.relpath(path, ROOT)
+    top = rel.split(os.sep)[0]
+    if top in INTERNAL_DIRS or rel in INTERNAL_FILES:
+        return True
+    if rel == "404.html":
+        return False
+    if text is None:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    return bool(re.search(r'<meta[^>]+name="robots"[^>]+noindex', text[:6000], re.I))
+
+
 def html_files():
     skip = {".git", "node_modules", "ops", "tools", ".claude"}
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in skip]
         for fn in filenames:
             if fn.endswith(".html"):
-                yield os.path.join(dirpath, fn)
+                path = os.path.join(dirpath, fn)
+                if not is_internal(path):
+                    yield path
 
 
 def analytics_block(cfg):

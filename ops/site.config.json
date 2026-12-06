@@ -13,8 +13,10 @@
   "_추적": "GA4 측정 ID(G-XXXXXXXXXX)와 네이버 애널리틱스 ID를 넣으면 tools/apply_config.py 가 모든 페이지 <head>에 추적 스크립트를 삽입합니다. 비워두면 아무것도 삽입하지 않습니다.",
   "ga4_measurement_id": "G-CR9173DZ7D",
   "naver_analytics_id": "317d4b36b6bc04",
+  "_indexnow": "IndexNow 키. 같은 이름의 <키>.txt 파일이 사이트 루트에 있어야 한다. tools/indexnow.py 가 새 글 URL을 네이버(서치어드바이저)·빙 등에 바로 알린다.",
+  "indexnow_key": "d9b976e42ecaf27499a22321a486ed4d",
   "kakao_channel": "https://open.kakao.com/o/suMB3nEh",
-  "naver_blog_url": "",
+  "naver_blog_url": "https://blog.naver.com/moe-s",
   "naver_place_url": "",
   "개인정보보호책임자": "제갈도윤"
 }

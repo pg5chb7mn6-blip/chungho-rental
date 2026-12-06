@@ -446,6 +446,15 @@ def build_post(post, origin, kakao, prev_post, next_post, all_posts):
             items.append(f'<li><a href="{origin}/{path.strip()}">{ihtml.escape(label.strip() or path.strip())}</a></li>')
         rel_html = f'<div class="rel"><h2>함께 보면 좋은 안내</h2><ul>{"".join(items)}</ul></div>'
 
+    # 같은 주제 묶음끼리 서로 링크 — 작은 사이트에서는 내부 링크가 색인 속도와 주제 신뢰도를 좌우한다.
+    others = [p for p in all_posts if p["slug"] != post["slug"]]
+    same = [p for p in others if p["category"] == post["category"]][:3]
+    same += [p for p in others if p not in same][:3 - len(same)]
+    if same:
+        rel_html += ('<div class="rel"><h2>같이 읽으면 좋은 글</h2><ul>' + "".join(
+            f'<li><a href="{origin}/blog/{p["slug"]}/">{ihtml.escape(p["title"])}</a></li>'
+            for p in same) + "</ul></div>")
+
     pager = []
     if next_post:
         pager.append(f'<a href="{origin}/blog/{next_post["slug"]}/"><span>다음 글</span>'
@@ -550,13 +559,40 @@ STATIC_URLS = [
 ]
 
 
+def git_lastmod(rel_file):
+    """파일의 마지막 커밋 날짜(KST, YYYY-MM-DD). 커밋 전이거나 git 이 없으면 None.
+
+    lastmod 를 매번 '오늘'로 찍으면 구글이 이 값을 믿지 않게 된다. 실제로 바뀐 날만 적는다."""
+    import subprocess
+    try:
+        # 아직 커밋 전인 수정(이번 배포에 함께 나갈 변경)이 있으면 오늘 날짜가 맞다
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--", rel_file],
+            cwd=ROOT, capture_output=True, text=True, timeout=10).stdout.strip()
+        if dirty:
+            return datetime.now(KST).strftime("%Y-%m-%d")
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%cI", "--", rel_file],
+            cwd=ROOT, capture_output=True, text=True, timeout=10).stdout.strip()
+        if not out:
+            return None
+        return datetime.fromisoformat(out).astimezone(KST).strftime("%Y-%m-%d")
+    except Exception:
+        return None
+
+
 def build_sitemap(posts, origin):
     today = datetime.now(KST).strftime("%Y-%m-%d")
-    newest = posts[0]["updated"] if posts else today
+    newest = max((p["updated"] for p in posts), default=today)
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, pri, freq in STATIC_URLS:
-        mod = newest if path in ("", "blog/") else today
+        if path == "blog/":
+            mod = newest
+        else:
+            mod = git_lastmod((path or "") + "index.html") or today
+            if path == "":
+                mod = max(mod, newest)          # 메인은 최신 글 목록이 바뀌면 함께 갱신된다
         lines.append(f"<url><loc>{origin}/{path}</loc><lastmod>{mod}</lastmod>"
                      f"<changefreq>{freq}</changefreq><priority>{pri}</priority></url>")
     for p in posts:
@@ -643,6 +679,42 @@ def update_home_latest(posts, origin):
             f.write(new)
 
 
+LANDING_PAGES = [p for p, _, _ in STATIC_URLS if p not in ("", "blog/", "company/", "privacy/")]
+
+
+def update_landing_related(posts, origin):
+    """안내 페이지(정수기·비데·위약금 등) 하단에 그 페이지를 참조하는 블로그 글 목록을 채운다.
+
+    글 → 안내 페이지 링크(related)만 있으면 한 방향이다. 안내 페이지 → 글 링크까지 있어야
+    주제 묶음이 생기고, 검색로봇이 새 글을 안내 페이지에서 바로 발견한다."""
+    begin, end = "<!-- blog:related:begin -->", "<!-- blog:related:end -->"
+    for page in LANDING_PAGES:
+        path = os.path.join(ROOT, page, "index.html")
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        if begin not in text or end not in text:
+            continue
+        linked = []
+        for p in posts:
+            rel = p.get("related") or []
+            if isinstance(rel, str):
+                rel = [rel]
+            if any(r.partition("|")[0].strip().strip("/") == page.strip("/") for r in rel):
+                linked.append(p)
+        inner = ""
+        if linked:
+            inner = ('<div class="rel"><h2>이 주제의 블로그 글</h2><ul>' + "".join(
+                f'<li><a href="{origin}/blog/{p["slug"]}/">{ihtml.escape(p["title"])}</a></li>'
+                for p in linked[:6]) + "</ul></div>")
+        block = begin + inner + end
+        new = re.sub(re.escape(begin) + r".*?" + re.escape(end), lambda _: block, text, flags=re.S)
+        if new != text:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
+
+
 def main():
     with open(CONFIG, encoding="utf-8") as f:
         cfg = json.load(f)
@@ -658,6 +730,7 @@ def main():
     build_sitemap(posts, origin)
     build_rss(posts, origin)
     update_home_latest(posts, origin)
+    update_landing_related(posts, origin)
 
     print(f"블로그 글 {len(posts)}편 생성 → blog/")
     for p in posts:

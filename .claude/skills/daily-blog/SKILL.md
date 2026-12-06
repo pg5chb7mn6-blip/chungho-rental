@@ -43,10 +43,15 @@ python3 tools/apply_config.py
 `blog/<slug>/index.html` 생성, `blog/index.html`·`sitemap.xml`·`rss.xml`·메인 최신글 목록이 함께 갱신된다.
 
 ### 6단계 — 커밋·푸시
+라이브 사이트(GitHub Pages)는 `main` 에서 배포된다.
 ```bash
-git add -A
+git add <바뀐 파일만>          # git add -A 금지 — 내부 페이지가 딸려 들어갈 수 있다
 git commit -m "블로그: <제목>"
-git push -u origin claude/cheonho-rental-seo-blog-3faixj
+git pull --rebase origin main && git push origin main
+```
+배포(1~3분) 후 새 URL이 200 으로 열리면 검색엔진에 바로 알린다.
+```bash
+python3 tools/indexnow.py https://www.niceeng-rental.co.kr/blog/<slug>/ https://www.niceeng-rental.co.kr/blog/
 ```
 
 ### 7단계 — 사람이 직접 해야 하는 일 출력
@@ -78,6 +83,29 @@ git push -u origin claude/cheonho-rental-seo-blog-3faixj
 - **네이버 원고와 사이트 원고의 문장을 복사하지 않는다.** 4단계 검수에서 겹침 25% 초과면 무조건 보류.
 - **없는 숫자를 만들지 않는다.** 렌탈료·위약금·필터 주기는 "조건에 따라 다릅니다"로 처리한다.
 - 발행 결과는 `ops/발행기록.md` 에 한 줄 남긴다: 날짜, 주력 키워드, 사이트 slug, 네이버 발행 여부.
+
+## 자동 발행 모드 (예약 작업 — 사이트판만)
+
+네이버 블로그(blog.naver.com/moe-s) 원고는 별도 예약 작업이 매일 만든다. 이 모드는 **사이트 원고만** 쓴다.
+사람이 없는 실행이므로 질문하지 않고, 아래 관문 중 하나라도 걸리면 **발행하지 않고 이유만 보고**한다.
+
+1. **하루 최대 1편, 평일만.** 오늘 날짜 글이 `ops/posts/` 에 이미 있으면 멈춘다.
+2. **주제 고르기**
+   - `python3 tools/naver_source.py list` — 오늘 이전에 발행됐고 `[사이트판 있음]` 이 아닌 최근 7일 글 중 가장 최근 것.
+   - 사이트 품목·계약 주제(정수기·얼음정수기·공기청정기·비데·연수기·제습기·매트리스, 렌탈료·계약·위약금·이전설치·필터 관리)만 고른다. 로봇청소기·가습기처럼 사이트에서 팔지 않는 품목은 건너뛴다 — 주제가 흩어지면 사이트 전체의 주제 신뢰도가 떨어진다.
+   - `ops/키워드-맵.md` 의 '이미 커버된 주제'와 겹치면 건너뛴다(새 글 대신 기존 페이지 보강 대상으로 보고만 한다).
+   - 고를 글이 없으면 `ops/키워드-맵.md` '발행 대기 키워드 목록'에서 아직 안 쓴 키워드를 난이도 하 → 중 순서로 고른다. 지역 글은 월 2편까지.
+3. **각도** — 네이버 글과 같은 주제여도 사이트판은 **렌탈로 고르는 사람의 관점**(설치 조건·관리 방식·의무사용기간·견적 계산 연결)으로 쓰고, 주력 키워드도 네이버 제목과 다르게 잡는다(키워드 맵 표현이나 렌탈 의도 변형).
+4. **원고** — `blog-writer` 에이전트의 '산출물 2 — 자사 사이트 원고' 규칙만 따른다(네이버 원고는 쓰지 않는다). 제품 사양은 `data.js` 의 제품명과 청호나이스몰 공식 사양(`https://www.chungho.com/api/goods/<번호>` 의 specList)에서 확인된 것만 쓰고, 출처 시점을 본문에 밝힌다. 렌탈료 숫자·위약금 액수·필터 교체 개월 수는 쓰지 않는다.
+5. **관문** (전부 통과해야 발행)
+   - 네이버 원글을 각색했다면: `python3 tools/naver_source.py text <글번호> /tmp/naver.txt` 후 `python3 tools/similarity_check.py /tmp/naver.txt ops/posts/<파일>.md` — 25% 초과면 다시 쓰고, 두 번째도 넘으면 발행하지 않는다.
+   - 금지 표현 0건, 대괄호 자리표시자 0건, 본문 2,000자 이상, FAQ 4~6쌍, `[[CTA]]` 1회, related 2~3개(실제 존재하는 경로).
+   - `seo-auditor` 판정 '통과'. 보류면 한 번 고쳐 다시 받고, 또 보류면 발행하지 않는다.
+6. **빌드 후 변경 파일 확인** — `git status --porcelain` 에 아래 외의 파일이 있으면 되돌리고 커밋하지 않는다.
+   허용: `ops/posts/<새 글>.md`, `blog/**`, `sitemap.xml`, `rss.xml`, `index.html`(최신 글 목록), 안내 페이지 13종의 `blog:related` 블록, `ops/발행기록.md`, `ops/키워드-맵.md`.
+   절대 커밋 금지: `dash-r6w2m/`, `yusang-x4k9p/`, `jandi-q7m2x/`, `design/`, `admin.html`, `data.js`, `images.js`.
+7. **기록** — `ops/발행기록.md` 에 한 줄 추가. 네이버 원글을 각색했다면 메모 칸에 `네이버원글:<글번호>` 를 반드시 남긴다(다음 실행에서 중복 각색을 막는 표식). `ops/키워드-맵.md` '이미 커버된 주제' 표에도 새 글을 추가한다.
+8. **배포·알림** — 6단계대로 main 에 푸시 → URL 200 확인 → IndexNow 전송.
 
 ## 주 1회 추가로 할 것
 
