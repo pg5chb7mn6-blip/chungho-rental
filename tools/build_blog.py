@@ -330,7 +330,7 @@ FOOTER_TMPL = """<footer><div class="wrap">
 
 FNAV = [
     ("", "렌탈료 견적 계산"), ("blog/", "블로그"), ("jeongsugi-rental/", "정수기 렌탈"),
-    ("eoreum-jeongsugi/", "얼음정수기"), ("gonggi-cheongjeonggi/", "공기청정기"),
+    ("eoreum-jeongsugi/", "얼음정수기"), ("models/", "정수기 모델 비교"), ("gonggi-cheongjeonggi/", "공기청정기"),
     ("bidet/", "비데"), ("mattress/", "매트리스"), ("yeonsugi/", "연수기"), ("jeseupgi/", "제습기"),
     ("office/", "사무실·매장"), ("guide-rental-vs-purchase/", "렌탈 vs 구매"),
     ("guide-wiyakgeum/", "의무기간·위약금"), ("guide-ijeon-seolchi/", "이전설치"),
@@ -555,6 +555,10 @@ STATIC_URLS = [
     ("office/", "0.9", "weekly"), ("guide-rental-vs-purchase/", "0.8", "monthly"),
     ("guide-wiyakgeum/", "0.8", "monthly"), ("guide-ijeon-seolchi/", "0.8", "monthly"),
     ("guide-filter/", "0.8", "monthly"), ("guide-onerum/", "0.8", "monthly"),
+    # 정수기 모델별 안내 (tools/build_models.py 가 ops/models.json 으로 생성)
+    ("models/", "0.8", "monthly"), ("models/tidy/", "0.7", "monthly"),
+    ("models/jeongsugi-s/", "0.7", "monthly"), ("models/new-lovelytree/", "0.7", "monthly"),
+    ("models/icetree-fli/", "0.7", "monthly"), ("models/new-icetree/", "0.7", "monthly"),
     ("company/", "0.4", "yearly"), ("privacy/", "0.3", "yearly"),
 ]
 
