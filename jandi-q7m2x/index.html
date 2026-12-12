@@ -160,6 +160,12 @@ body.c input[type=text]:focus,body.c textarea:focus{border-color:#0F1E3C;box-sha
 .hdash small{display:block;font-weight:500;font-size:11.5px;color:#4A5A78;margin-top:1px}
 .hdash:hover{background:#EAF0FB}
 @media(max-width:560px){.hdash small{display:none}.hdash{padding:8px 12px 8px 8px;font-size:13px}.top h1{font-size:19px}}
+.sw2{display:flex;gap:10px;margin:-4px 0 14px}.sw2 .sw{flex:1;margin:0;padding:9px 12px;font-size:13px}
+.sw input:checked~.k{background:var(--red)}
+.sw.rp input:checked~.k{background:var(--v)}
+.qm{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}.qm b{font-size:12px;color:var(--mute);margin-right:2px}
+.qm span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:14px;background:#eef1f7;color:#8a93a8}.qm span.ok{background:#e4f6ea;color:#1c7a3f}
+.qm em{flex-basis:100%;font-style:normal;font-size:12px;color:#b85a0f;font-weight:600}
 </style></head><body class="v">
 <div class="top"><div class="in"><div><h1>잔디 접수·답변 양식</h1><p>에코백스 CS 통일양식 · 작성 후 복사해서 잔디에 붙여넣기</p></div><button type="button" class="hdash" id="dashBtn"><i>▦</i><span>인입·응대 현황<small>공통 조회</small></span></button></div></div>
 <div class="shell">
@@ -173,7 +179,7 @@ body.c input[type=text]:focus,body.c textarea:focus{border-color:#0F1E3C;box-sha
   <div class="sec"><i>1</i>접수 정보<small>필수</small></div>
   <div class="row"><div class="f"><label class="t">접수번호</label><input type="text" id="no" placeholder="접수번호 (직배수 설치건은 업체명 입력)" autocomplete="off"><label class="nn"><input type="checkbox" id="nno"> 접수번호 없음</label></div>
    <label class="sw urg"><input type="checkbox" id="urg"><span class="k"></span>긴급</label></div>
-  <div class="grid2"><div><label class="t">고객명</label><input type="text" id="name" placeholder="예: 김*수" autocomplete="off"></div>
+  <div class="sw2"><label class="sw urg"><input type="checkbox" id="frm"><span class="k"></span>강성·항의</label><label class="sw rp"><input type="checkbox" id="rpt"><span class="k"></span>재문의<small style="font-weight:500;color:var(--mute)">같은 건 다시 문의</small></label></div> <div class="grid2"><div><label class="t">고객명</label><input type="text" id="name" placeholder="예: 김*수" autocomplete="off"></div>
   <div><label class="t">연락처</label><input type="text" id="tel" placeholder="010-0000-0000" inputmode="tel" autocomplete="off"></div></div>
   <label class="t">관할 센터 <span style="font-weight:500">(접수내역의 수리 센터)</span></label>
   <div class="chips area" id="scope"></div>
@@ -193,7 +199,7 @@ body.c input[type=text]:focus,body.c textarea:focus{border-color:#0F1E3C;box-sha
 
 <div id="C" class="hide">
  <div class="card">
-  <div class="sec"><i>1</i>답변할 접수건<small>필수</small></div>
+  <div class="sec"><i>1</i>답변할 접수건<small>필수</small></div> <label class="t">답변 센터 <span style="font-weight:500">(선택 · 한 번 고르면 기억합니다)</span></label><div class="chips area" id="croom" style="margin-bottom:14px"></div>
   <label class="t">접수번호</label><input type="text" id="cno" placeholder="답변할 접수번호 (업체명도 가능)" autocomplete="off"><label class="nn"><input type="checkbox" id="cnn"> 접수번호 없음</label>
   <label class="sw xf" style="margin-top:12px"><input type="checkbox" id="xfer"><span class="k"></span><span>본사로 이관<small>센터에서 처리 불가한 건 (센터 답변 시 선택)</small></span></label>
  </div>
@@ -211,6 +217,7 @@ body.c input[type=text]:focus,body.c textarea:focus{border-color:#0F1E3C;box-sha
   <label class="t">다음 안내 시점</label><input type="text" id="next" placeholder="예: 10/31 오전, 부품 입고 후 즉시" autocomplete="off">
   <div class="quick" id="quick"></div>
   <label class="t">유베이스 요청사항 <span style="font-weight:500">(선택)</span></label><textarea id="ask" class="sm" placeholder="필요한 추가 정보나 확인 요청이 있으면 적어 주세요"></textarea>
+  <div class="qm" id="qm"></div>
   <label class="t">담당자</label><input type="text" id="who" placeholder="이름 (한 번 입력하면 기억합니다)" autocomplete="off">
  </div>
 </div>
@@ -231,6 +238,7 @@ const STAGES=[['처리중','유베이스 인입내용 확인, 엔지니어에게
 const ACTS=['수리내역 안내','부품 지연시트 업로드','부품 입고 예정 안내','방문·수거 일정 확정','고객 연락 완료','기술 확인 중','접수 취소 처리','수리진행상황 확인','유상처리 문의','택배발송 문의'];
 const QUICK=['센터안내 종결','오늘 중','내일 오전','내일 오후','확인 후 즉시','부품 입고 후'];
 const chip=(type,name,val,cls)=>`<label class="chip ${cls||''}"><input type="${type}" name="${name}" value="${val}"><span>${val}</span></label>`;
+$('croom').innerHTML=CENTERS.map(v=>chip('radio','croom',v,'r')).join('');
 $('scope').innerHTML=CENTERS.map(v=>chip('radio','scope',v,'r')).join('');
 $('tH').innerHTML=HQ.map(v=>chip('checkbox','tH',v)).join('');
 $('tC').innerHTML=CT.map(v=>chip('checkbox','tC',v)).join('');
@@ -238,7 +246,7 @@ $('stage').innerHTML=STAGES.map(t=>`<label class="chip r"><input type="radio" na
 $('acts').innerHTML=ACTS.map(v=>chip('checkbox','acts',v)).join('');
 $('quick').innerHTML=QUICK.map((t,i)=>`<button type="button" class="${i?'':'end'}">${t}</button>`).join('');
 $('quick').onclick=e=>{if(e.target.tagName==='BUTTON'){$('next').value=e.target.textContent;pv()}};
-try{$('who').value=localStorage.getItem('who')||''}catch(e){}
+try{$('who').value=localStorage.getItem('who')||'';const cr=localStorage.getItem('croom');if(cr){const x=document.querySelector('input[name=croom][value="'+cr+'"]');if(x)x.checked=true}}catch(e){}
 $('who').addEventListener('change',()=>{try{localStorage.setItem('who',$('who').value)}catch(e){}});
 let mode='v';
 function setMode(m){mode=m;document.body.className=m;$('V').classList.toggle('hide',m!='v');$('C').classList.toggle('hide',m!='c');$('tv').classList.toggle('on',m=='v');$('tc').classList.toggle('on',m=='c');pv();try{localStorage.setItem('mode',m)}catch(e){}}
@@ -254,7 +262,7 @@ const tk=(v,n)=>n?'없음':v.trim();
 const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||'';
 const vals=n=>Q(`input[name=${n}]:checked`).map(x=>x.value);
 function types(){const h=vals('tH'),c=vals('tC'),p=[];if(h.length)p.push('[본사] '+h.join(', '));if(c.length)p.push('[센터] '+c.join(', '));return p.join(' / ')}
-function buildV(){const no=tk($('no').value,$('nno').checked);return `${$('urg').checked?'[긴급] ':''}접수번호 : ${no}\n관할센터 : ${val('scope')}\n고객명 : ${$('name').value.trim()}\n연락처 : ${$('tel').value.trim()}\n인입유형 : ${types()}\n${blk('내용·증상',$('memo').value)}`.replace(/\n{3,}/g,'\n\n').trim()}
+function buildV(){const no=tk($('no').value,$('nno').checked);return `${$('urg').checked?'[긴급] ':''}${$('frm').checked?'[강성] ':''}접수번호 : ${no}\n관할센터 : ${val('scope')}${$('rpt').checked?'\n구분 : 재문의':''}\n고객명 : ${$('name').value.trim()}\n연락처 : ${$('tel').value.trim()}\n인입유형 : ${types()}\n${blk('내용·증상',$('memo').value)}`.replace(/\n{3,}/g,'\n\n').trim()}
 function buildC(){const no=tk($('cno').value,$('cnn').checked);let t=`접수번호 : ${no} [${val('stage')}]${$('xfer').checked?' [센터→본사 이관]':''}\n조치 : ${vals('acts').join(', ')}\n${blk('결과',$('res').value)}\n${blk('다음 안내',$('next').value)}`;if($('ask').value.trim())t+=`\n${blk('요청사항',$('ask').value)}`;return (t+`\n담당 : ${$('who').value.trim()}`).replace(/\n{3,}/g,'\n\n').replace(/\n\n(?=담당)/,'\n')}
 const build=()=>mode=='v'?buildV():buildC();
 function pv(){$('nh').textContent=vals('tH').length;$('nc').textContent=vals('tC').length;const t=build();$('pv').innerHTML=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[(긴급|센터→본사 이관)\]/g,'<span class="u">[$1]</span>')}
@@ -267,13 +275,25 @@ function fmtTel(v){let d=v.replace(/\D/g,'').slice(0,12);
 $('tel').addEventListener('input',e=>{e.target.value=fmtTel(e.target.value)});
 [['nno','no'],['cnn','cno']].forEach(([c,i])=>$(c).addEventListener('change',()=>{$(i).disabled=$(c).checked;if($(c).checked)$(i).value='';pv()}));
 document.addEventListener('input',pv);document.addEventListener('change',pv);
+function meter(){const r=$('res').value,n=$('next').value,a=vals('acts');
+ const ck=[['조치',a.length>0],['언제',!!n.trim()&&n.trim()!=='센터안내 종결'||/\d+\/\d+|오늘|내일|까지|이후|입고|예정/.test(r)],['왜',/때문|원인|사유|으로 인해|지연|불가|재고|파손|결과|확인 결과|부품/.test(r)],['고객 안내',a.includes('고객 연락 완료')||/안내|연락|통화|문자/.test(r)]];
+ const short=r.replace(/\s/g,'').length>0&&r.replace(/\s/g,'').length<=20;
+ $('qm').innerHTML='<b>답변 충실도</b>'+ck.map(c=>`<span class="${c[1]?'ok':''}">${c[1]?'✓ ':''}${c[0]}</span>`).join('')+(short?'<em>한 줄만 더: 무엇을 했고 언제까지 되는지 적어 주세요</em>':'');
+ return ck.filter(c=>c[1]).length}
+document.addEventListener('input',meter);document.addEventListener('change',meter);
 $('xfer').addEventListener('change',()=>{$('reslab').textContent=$('xfer').checked?'이관 사유와 확인한 내용 (자유 입력)':'처리 결과·안내 내용 (자유 입력)'});
 $('copy').onclick=async()=>{const miss=[];
  if(mode=='v'){if(!$('no').value.trim()&&!$('nno').checked)miss.push('접수번호');if(!$('name').value.trim())miss.push('고객명');if(!$('tel').value.trim())miss.push('연락처');if(!val('scope'))miss.push('관할 센터');if(!vals('tH').length&&!vals('tC').length)miss.push('인입유형');if(!$('memo').value.trim())miss.push('내용·증상')}
  else{if(!$('cno').value.trim()&&!$('cnn').checked)miss.push('접수번호');if(!val('stage'))miss.push('답변 단계');if(!vals('acts').length)miss.push('조치 내용');if(!$('res').value.trim())miss.push('처리 결과');if(!$('next').value.trim())miss.push('다음 안내 시점');if(!$('who').value.trim())miss.push('담당자')}
  if(miss.length)return say('입력 필요: '+miss.join(', '),1);
  const txt=build();try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
- say('복사되었습니다. 잔디에 Ctrl+V 로 붙여넣으세요')};
+ logIt();say('복사되었습니다. 잔디에 Ctrl+V 로 붙여넣으세요')};
+/* 자동 집계용 기록: 접수번호·유형·단계 등 업무 항목만 보냅니다(고객명·연락처·자유 입력 본문은 보내지 않음) */
+const LOG_URL='';
+function logIt(){if(!LOG_URL)return;try{let r;
+ if(mode=='v'){r={kind:'접수',no:$('nno').checked?'없음':$('no').value.trim(),center:val('scope'),urgent:$('urg').checked?1:0,firm:$('frm').checked?1:0,repeat:$('rpt').checked?1:0,types:types()}}
+ else{const rs=$('res').value;try{localStorage.setItem('croom',val('croom'))}catch(e){}r={kind:'답변',no:$('cnn').checked?'없음':$('cno').value.trim(),center:val('croom')||'미지정',stage:val('stage'),acts:vals('acts').join(','),who:$('who').value.trim(),xfer:$('xfer').checked?1:0,resLen:rs.replace(/\s/g,'').length,score:meter()}}
+ fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r)}).catch(()=>{})}catch(e){}}
 const FEE_SRC='../yusang-x4k9p/?embed=1';let feeLoaded=false;
 function feeOpen(o){if(o&&!feeLoaded){$('feeFrame').src=FEE_SRC;feeLoaded=true}$('fee').classList.toggle('open',o);$('dim').classList.toggle('on',o)}
 $('feeBtn').onclick=()=>feeOpen(true);$('feeClose').onclick=()=>feeOpen(false);$('dim').onclick=()=>{feeOpen(false);dashOpen(false)};
@@ -281,6 +301,7 @@ const DASH_SRC='../dash-r6w2m/?embed=1&v=20261130b';let dashLoaded=false;
 function dashOpen(o){if(o&&!dashLoaded){$('dshFrame').src=DASH_SRC;dashLoaded=true}$('dsh').classList.toggle('open',o);$('dim').classList.toggle('on',o)}
 $('dashBtn').onclick=()=>{feeOpen(false);dashOpen(true)};$('dshClose').onclick=()=>dashOpen(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){feeOpen(false);dashOpen(false)}});
-$('reset').onclick=()=>{const w=$('who').value;Q('input[type=text],textarea').forEach(x=>x.value='');$('who').value=w;Q('input:checked').forEach(x=>x.checked=false);$('no').disabled=false;$('cno').disabled=false;$('reslab').textContent='처리 결과·안내 내용 (자유 입력)';pv();window.scrollTo({top:0,behavior:'smooth'})};
+$('reset').onclick=()=>{const w=$('who').value;Q('input[type=text],textarea').forEach(x=>x.value='');$('who').value=w;Q('input:checked').forEach(x=>x.checked=false);$('no').disabled=false;$('cno').disabled=false;$('reslab').textContent='처리 결과·안내 내용 (자유 입력)';pv();meter();window.scrollTo({top:0,behavior:'smooth'})};
+meter();
 try{setMode(localStorage.getItem('mode')==='c'?'c':'v')}catch(e){setMode('v')}
 </script></body></html>
