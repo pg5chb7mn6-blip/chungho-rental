@@ -153,7 +153,7 @@ def crumb_html(crumbs):
 
 def figure(origin, image, alt):
     return (f'<p style="text-align:center;margin:8px 0 4px"><img src="{origin}/{image}" alt="{e(alt)}" '
-            f'width="260" height="260" style="max-width:60%;height:auto" loading="eager"></p>'
+            f'width="260" height="260" style="max-width:60%;height:auto;mix-blend-mode:multiply" loading="eager"></p>'
             f'<p style="text-align:center;font-size:13px;color:#6b7280;margin:0 0 8px">제품 이미지: 청호나이스</p>')
 
 

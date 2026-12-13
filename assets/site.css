@@ -12,3 +12,20 @@
   .topbar .logo:has(> span:not(.mark)) > span:not(.mark) { font-size: 10.5px; }
   .topbar .tcta { white-space: nowrap; }
 }
+
+/* 접기 목록(FAQ 등): 카드 어디를 눌러도 열리고, 터치 높이 52px. 긴 질문에서도 '+'가 줄 끝에 붙는다.
+   메인(index.html)은 <article> 이 없어 해당 없음. */
+article details { padding: 0; }
+article details > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 14px 18px; cursor: pointer; }
+article details > summary::-webkit-details-marker { display: none; }
+article details > summary::after { float: none; flex: 0 0 auto; }
+article details > p { margin: 0; padding: 0 18px 15px; }
+
+/* 꼬리말 메뉴·경로 링크: 보이는 크기는 그대로 두고 누르는 영역만 44px 가까이 넓힌다 */
+footer .fnav a, nav.crumb a { display: inline-block; padding: 12px 2px; margin: -12px -2px; }
+
+/* 모델 페이지 등 3열 이하 표: 폰에서 둘째 제품 열이 잘리지 않게 화면 폭에 맞춘다(4열 이상은 기존처럼 옆으로 밀기) */
+@media (max-width: 600px) {
+  .tw table:not(:has(th:nth-child(4))) { min-width: 0; }
+  .tw td { overflow-wrap: anywhere; }
+}
