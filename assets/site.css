@@ -1,0 +1,14 @@
+/* 모든 공개 페이지 공통 보정 — tools/apply_config.py 가 <head> 의 site:head 구간에 넣는다.
+   페이지마다 복사된 <style> 을 하나씩 고치지 않고 여기서 한 번에 맞춘다. */
+
+/* 안내·모델·FAQ 페이지 상단바: 좁은 폰에서 '청호나이스 렌탈'과 '판매점(대리점)'이 각각 두 줄로 깨지던 문제.
+   이름 위·판매점 표기 아래로 쌓아 한 줄씩 보이게 한다(메인은 <small> 을 써서 해당 없음). */
+@media (max-width: 480px) {
+  .topbar .logo:has(> span:not(.mark)) { display: grid; grid-template-columns: auto auto; column-gap: 8px; row-gap: 1px; align-items: center; }
+  .topbar .logo:has(> span:not(.mark)) > .mark { grid-row: 1 / 3; }
+  .topbar .logo:has(> span:not(.mark)) > b,
+  .topbar .logo:has(> span:not(.mark)) > span:not(.mark) { grid-column: 2; white-space: nowrap; }
+  .topbar .logo:has(> span:not(.mark)) > b { font-size: 15px; line-height: 1.15; }
+  .topbar .logo:has(> span:not(.mark)) > span:not(.mark) { font-size: 10.5px; }
+  .topbar .tcta { white-space: nowrap; }
+}

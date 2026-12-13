@@ -5,3 +5,5 @@ exclude:
   - CLAUDE.md
   - README.md
   - design/README.md
+  - "*README*.md"
+  - "諛고룷諛⑸쾿-README.md"

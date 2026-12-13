@@ -329,9 +329,10 @@ FOOTER_TMPL = """<footer><div class="wrap">
 </div></footer>"""
 
 FNAV = [
-    ("", "렌탈료 견적 계산"), ("blog/", "블로그"), ("jeongsugi-rental/", "정수기 렌탈"),
-    ("eoreum-jeongsugi/", "얼음정수기"), ("models/", "정수기 모델 비교"), ("gonggi-cheongjeonggi/", "공기청정기"),
-    ("bidet/", "비데"), ("mattress/", "매트리스"), ("yeonsugi/", "연수기"), ("jeseupgi/", "제습기"),
+    ("", "렌탈료 견적 계산"), ("blog/", "블로그"), ("faq/", "자주 묻는 질문"), ("jeongsugi-rental/", "정수기 렌탈"),
+    ("eoreum-jeongsugi/", "얼음정수기"), ("models/", "모델별 사양 비교"), ("bidet/", "비데"),
+    ("gonggi-cheongjeonggi/", "공기청정기"), ("mattress/", "매트리스"), ("frame/", "침대 프레임"),
+    ("yeonsugi/", "연수기"), ("jeseupgi/", "제습기"),
     ("office/", "사무실·매장"), ("guide-rental-vs-purchase/", "렌탈 vs 구매"),
     ("guide-wiyakgeum/", "의무기간·위약금"), ("guide-ijeon-seolchi/", "이전설치"),
     ("guide-filter/", "필터 교체 주기"), ("guide-onerum/", "원룸·1인가구"),
@@ -559,6 +560,8 @@ STATIC_URLS = [
     ("models/", "0.8", "monthly"), ("models/tidy/", "0.7", "monthly"),
     ("models/jeongsugi-s/", "0.7", "monthly"), ("models/new-lovelytree/", "0.7", "monthly"),
     ("models/icetree-fli/", "0.7", "monthly"), ("models/new-icetree/", "0.7", "monthly"),
+    # 자주 묻는 질문(tools/build_faq.py 생성)·침대 프레임 랜딩 (2026-12-13)
+    ("faq/", "0.8", "monthly"), ("frame/", "0.9", "weekly"),
     ("company/", "0.4", "yearly"), ("privacy/", "0.3", "yearly"),
 ]
 
@@ -686,6 +689,28 @@ def update_home_latest(posts, origin):
 LANDING_PAGES = [p for p, _, _ in STATIC_URLS if p not in ("", "blog/", "company/", "privacy/")]
 
 
+def sync_footer_nav(origin):
+    """메인·안내·모델·FAQ·404 등 정적 페이지의 꼬리말 메뉴(<div class="fnav">)를 FNAV 하나로 맞춘다.
+
+    페이지마다 손으로 적어 두면 새 페이지(예: faq/, frame/)가 일부 페이지에서만 링크된다.
+    블로그 페이지는 이 파일이 FNAV 로 직접 만들므로 건너뛴다. 내부 전용 페이지는 손대지 않는다."""
+    inner = "".join(f'<a href="{origin}/{p}">{n}</a>' for p, n in FNAV)
+    skip = {"dash-r6w2m", "yusang-x4k9p", "jandi-q7m2x", "design", "blog", ".git", "ops", "tools", ".claude", "node_modules"}
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in skip]
+        for fn in filenames:
+            if not fn.endswith(".html") or fn == "admin.html":
+                continue
+            path = os.path.join(dirpath, fn)
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+            new = re.sub(r'(<div class="fnav">).*?(</div>)', lambda m: m.group(1) + inner + m.group(2),
+                         text, count=1, flags=re.S)
+            if new != text:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(new)
+
+
 def update_landing_related(posts, origin):
     """안내 페이지(정수기·비데·위약금 등) 하단에 그 페이지를 참조하는 블로그 글 목록을 채운다.
 
@@ -735,6 +760,7 @@ def main():
     build_rss(posts, origin)
     update_home_latest(posts, origin)
     update_landing_related(posts, origin)
+    sync_footer_nav(origin)
 
     print(f"블로그 글 {len(posts)}편 생성 → blog/")
     for p in posts:

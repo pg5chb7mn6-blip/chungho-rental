@@ -20,6 +20,56 @@ PLACEHOLDER_KEYS = [
 BEGIN = "<!-- analytics:begin -->"
 END = "<!-- analytics:end -->"
 
+# 모든 공개 페이지 <head> 맨 앞: 리퍼러 정책·최소 CSP (2026-12-13 보안 점검).
+# GitHub Pages 는 응답 헤더를 못 바꾸므로 meta 로 넣는다. 인라인 스크립트·외부 분석 스크립트를 막지 않는 범위만 둔다.
+HEAD_BEGIN = "<!-- site:head:begin -->"
+HEAD_END = "<!-- site:head:end -->"
+HEAD_META = ('<meta name="referrer" content="strict-origin-when-cross-origin">\n'
+             '<meta http-equiv="Content-Security-Policy" content="object-src \'none\'; base-uri \'self\'; upgrade-insecure-requests">\n')
+
+
+def head_block():
+    """보안 meta + 공통 보정 스타일(assets/site.css, 내용이 바뀌면 ?v= 가 바뀐다)."""
+    import hashlib
+    css = os.path.join(ROOT, "assets", "site.css")
+    link = ""
+    if os.path.exists(css):
+        with open(css, "rb") as f:
+            link = f'<link rel="stylesheet" href="/assets/site.css?v={hashlib.sha1(f.read()).hexdigest()[:8]}">\n'
+    return HEAD_BEGIN + "\n" + HEAD_META + link + HEAD_END + "\n"
+
+# 모든 공개 페이지 </body> 직전: 상담 도우미(assets/qa.js, 데이터는 tools/build_faq.py 가 생성)
+QA_BEGIN = "<!-- assistant:begin -->"
+QA_END = "<!-- assistant:end -->"
+
+
+def qa_block():
+    import hashlib
+
+    def ver(rel):
+        p = os.path.join(ROOT, rel)
+        if not os.path.exists(p):
+            return ""
+        with open(p, "rb") as f:
+            return hashlib.sha1(f.read()).hexdigest()[:8]
+    if not ver("assets/qa.js") or not ver("assets/qa-data.js"):
+        return ""
+    return (f'{QA_BEGIN}\n<script src="/assets/qa-data.js?v={ver("assets/qa-data.js")}" defer></script>\n'
+            f'<script src="/assets/qa.js?v={ver("assets/qa.js")}" defer></script>\n{QA_END}\n')
+
+
+def apply_block(text, begin, end, block, anchor, before=True):
+    """표시 구간이 있으면 교체, 없으면 anchor(정규식) 앞/뒤에 한 번 삽입."""
+    if begin in text:
+        return re.sub(re.escape(begin) + r".*?" + re.escape(end) + r"\n?", lambda _: block, text, count=1, flags=re.S)
+    if not block:
+        return text
+    m = re.search(anchor, text, flags=re.I)
+    if not m:
+        return text
+    pos = m.start() if before else m.end()
+    return text[:pos] + ("" if before else "\n") + block + text[pos:]
+
 
 # 이 저장소에 함께 올라가 있는 내부 전용 페이지(다른 업무용 대시보드·조회 도구·디자인 시안).
 # 추적 스크립트를 넣으면 통계가 섞이고, 일부는 자바스크립트 문자열 안의 </head> 가 깨져 화면이 망가진다.
@@ -92,6 +142,8 @@ def main():
     filled = {k: v for k, v in values.items() if v}
     empty = [k for k, v in values.items() if not v]
     block = analytics_block(cfg)
+    qa = qa_block()
+    head = head_block()
     phone = values.get("대표전화", "")
 
     changed = 0
@@ -102,6 +154,8 @@ def main():
         for key, val in filled.items():
             text = text.replace("{{" + key + "}}", val)
         text = apply_analytics(text, block)
+        text = apply_block(text, HEAD_BEGIN, HEAD_END, head, r"<meta charset=[^>]*>", before=False)
+        text = apply_block(text, QA_BEGIN, QA_END, qa, r"</body>", before=True)
         if phone and path.endswith("index.html") and os.path.dirname(path) == ROOT:
             text = re.sub(r'const PHONE\s*=\s*"[^"]*"', f'const PHONE = "{phone}"', text)
         if text != original:
