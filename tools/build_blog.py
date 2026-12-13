@@ -560,6 +560,14 @@ STATIC_URLS = [
     ("models/", "0.8", "monthly"), ("models/tidy/", "0.7", "monthly"),
     ("models/jeongsugi-s/", "0.7", "monthly"), ("models/new-lovelytree/", "0.7", "monthly"),
     ("models/icetree-fli/", "0.7", "monthly"), ("models/new-icetree/", "0.7", "monthly"),
+    # 비데·공기청정기 모델 페이지 (2026-12-13, tools/build_models.py)
+    ("models/bidet-b400/", "0.7", "monthly"), ("models/bidet-b360/", "0.7", "monthly"),
+    ("models/bidet-b370/", "0.7", "monthly"), ("models/bidet-b700/", "0.7", "monthly"),
+    ("models/bidet-b600-plus/", "0.7", "monthly"), ("models/bidet-b350/", "0.7", "monthly"),
+    ("models/air-a600s/", "0.7", "monthly"), ("models/air-high-mountain/", "0.7", "monthly"),
+    ("models/air-summit-tower/", "0.7", "monthly"), ("models/air-dio/", "0.7", "monthly"),
+    ("models/air-new-hero2/", "0.7", "monthly"), ("models/air-cleanup/", "0.7", "monthly"),
+    ("models/air-ah1200/", "0.7", "monthly"),
     # 자주 묻는 질문(tools/build_faq.py 생성)·침대 프레임 랜딩 (2026-12-13)
     ("faq/", "0.8", "monthly"), ("frame/", "0.9", "weekly"),
     ("company/", "0.4", "yearly"), ("privacy/", "0.3", "yearly"),

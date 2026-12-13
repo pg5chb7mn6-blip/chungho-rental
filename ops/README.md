@@ -69,6 +69,9 @@ python3 tools/apply_config.py --check
 | `전환-퍼널-설계.md` | 매주 금요일 점검 때 |
 | `발행기록.md` | 매일 발행 후 한 줄 |
 | `site.config.json` | 사업자 정보·인증코드·추적 ID |
+| `faq.json` | 고객 질의응답 원본. 도우미·/faq/·자동 회신 메일·카카오 답변이 여기서 나온다 |
+| `자동응답-설정.md` | 상담 신청 자동 회신 메일(앱스 스크립트 v2)·카카오톡 자동 응답 적용 순서 |
+| `카카오-답변세트.md` | 카카오톡 채널(카나나 상담매니저·채팅방 메뉴·챗봇)에 붙여 넣을 답변 (생성물) |
 
 ## 도구
 
@@ -79,6 +82,9 @@ python3 tools/apply_config.py --check
 | `python3 tools/build_blog.py` | `ops/posts/*.md` → `blog/` 정적 HTML + sitemap + rss + 메인 최신글 |
 | `python3 tools/similarity_check.py A.md B.md` | 두 원고의 문장 겹침 검사 (25% 초과면 다시 쓰기) |
 | `python3 tools/set_origin.py https://새주소` | 사이트 주소 통째 이전 (링크·robots·CNAME·설정 일괄). `--dry-run` 지원 |
+| `python3 tools/build_faq.py` | `ops/faq.json` → 상담 도우미 데이터·/faq/ 페이지·Code.gs 답변·카카오 답변 세트 |
+| `python3 tools/build_specs.py` | 청호나이스몰 공개 사양 → `assets/specs.js` (상세 시트·비교표 '주요 사양') |
+| `python3 tools/secure_rekey.py` | 임직원 요금 잠금을 새 인증 코드로 다시 잠금 (코드는 환경변수로만) |
 
 ---
 

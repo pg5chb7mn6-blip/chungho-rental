@@ -352,6 +352,7 @@ def main():
     org = json.loads(m.group(1))["@graph"][0]
     if org.get("@type") != "LocalBusiness":
         raise SystemExit("[오류] 템플릿 구조화 데이터 첫 항목이 LocalBusiness 가 아닙니다.")
+    org.pop("priceRange", None)          # 가격대 표기는 넣지 않는다(렌탈료는 조건마다 다르다)
     same = org.get("sameAs", [])
     if NAVER_BLOG not in same:
         org["sameAs"] = [NAVER_BLOG] + same
