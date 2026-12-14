@@ -263,21 +263,20 @@ function review(nm,m){
  return '<div class="rv"><div class="rvh"><b>'+(isH?'본사방':nm+'센터')+'</b><span>'+(all?'8월~12월 종합':MN[m])+(isH?' · 센터와 별도':'')+'</span></div><div class="rvg"><div class="rs"><h4>좋은 점</h4>'+ul(bl(G,'눈에 띄는 개선 지표는 없습니다.'))+'</div><div class="rs b"><h4>개선이 필요한 점</h4>'+ul(bl(B,'기준을 벗어난 지표는 없습니다.'))+'</div><div class="rs n"><h4>'+(all?'5개월 흐름':'이달 인입')+'</h4>'+ul(N)+'</div></div></div>';}
 function reviews(m){
  return '<h2 class="sech" style="margin-top:6px">센터별 리뷰<small>'+(m==5?'8월~12월 종합':MN[m])+' · 좋은 점 / 개선 / '+(m==5?'흐름':'인입')+'</small></h2>'
- +'<p class="nt2" style="margin:0 0 10px">월별 지표(인입·재인입·응답·점수)의 증감으로 정리했습니다. 문의 유형과 담당자까지 본 상세 리뷰는 ‘11월 상세’ 화면(11/20 기준)에 있습니다.</p>'
+ +'<p class="nt2" style="margin:0 0 10px">월별 지표(인입·재인입·응답·점수)의 증감으로 정리했습니다.</p>'
  +CN.concat(['본사방']).map(function(n){return review(n,m)}).join('');}
 var staff=null;
 (function(){var h=Array.prototype.slice.call(document.querySelectorAll('h3.sech')).filter(function(x){return x.textContent.indexOf('담당자별 답변 기여도')==0})[0];if(h&&h.parentNode)staff=h.parentNode.cloneNode(true)})();
 var mv=document.createElement('section');mv.id='mview';mv.className='mv';
 var main=art.querySelector('.main');
-Array.prototype.forEach.call(main.children,function(c){if(c.tagName=='SECTION')c.classList.add('s11')});
+Array.prototype.forEach.call(main.children,function(c){if(c.tagName=='SECTION')c.classList.add('s11')});var lv=document.getElementById('live');if(lv)lv.classList.remove('s11');
 main.appendChild(mv);
 var fk='인입';
 function draw(k){
  var m=k=='all'?5:(+k-8);
- art.classList.toggle('alt',k!='s11');
+ art.classList.add('alt');
  Array.prototype.forEach.call(document.querySelectorAll('#msw .mb'),function(b){b.className='mb'+(b.getAttribute('data-k')==k?' on':'')});
- if(k=='s11'){mv.innerHTML='';return}
- var h='<section><h2 class="sech">한눈에 보기<small>센터 4곳 · '+(m==5?'8월~12월(12/14까지) 종합':MN[m]+(m==4?' (12/1~12/14 · 진행 중)':' 한 달'))+'</small></h2>'+kpis(m)+summary(m)+'</section>';
+  var h='<section><h2 class="sech">한눈에 보기<small>센터 4곳 · '+(m==5?'8월~12월(12/14까지) 종합':MN[m]+(m==4?' (12/1~12/14 · 진행 중)':' 한 달'))+'</small></h2>'+kpis(m)+summary(m)+'</section>';
  h+='<section>'+tbl(m)+'</section>';
  if(m==5){
   h+='<section><div class="pn"><h3 class="sech">월별 흐름<small>12월*은 12/14 15시까지(진행 중)</small></h3><div class="seg" id="seg">'+Object.keys(FL).map(function(x){return '<button type="button" class="mb'+(x==fk?' on':'')+'" data-f="'+x+'">'+x+'</button>'}).join('')+'</div><div class="vt" id="flow">'+flow(fk)+'</div></div></section>';
@@ -291,10 +290,10 @@ function draw(k){
  if(sg)sg.onclick=function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-f')){fk=t.getAttribute('data-f');Array.prototype.forEach.call(sg.children,function(b){b.className='mb'+(b===t?' on':'')});document.getElementById('flow').innerHTML=flow(fk)}};
 }
 var bar=document.createElement('div');bar.className='msw';bar.id='msw';
-bar.innerHTML='<span class="ml">조회 기간</span>'+[['8','8월'],['9','9월'],['10','10월'],['11','11월'],['12','12월'],['all','종합'],['s11','11월 상세']].map(function(x){return '<button type="button" class="mb" data-k="'+x[0]+'">'+x[1]+(x[0]=='all'?'<small style="display:inline;color:inherit;opacity:.8"> 8~12월</small>':'')+'</button>'}).join('')+'<span class="mn">‘11월 상세’는 11/20 기준 문의 유형·담당자 분석 화면입니다</span>';
+bar.innerHTML='<span class="ml">조회 기간</span>'+[['8','8월'],['9','9월'],['10','10월'],['11','11월'],['12','12월'],['all','종합']].map(function(x){return '<button type="button" class="mb" data-k="'+x[0]+'">'+x[1]+(x[0]=='all'?'<small style="display:inline;color:inherit;opacity:.8"> 8~12월</small>':'')+'</button>'}).join('')+'';
 art.insertBefore(bar,main);
 bar.onclick=function(e){var t=e.target;while(t&&t!==bar&&!(t.getAttribute&&t.getAttribute('data-k')))t=t.parentNode;if(!t||t===bar)return;var k=t.getAttribute('data-k');try{history.replaceState(null,'','#m='+k)}catch(x){}draw(k);try{window.scrollTo(0,0)}catch(x){}};
-var q=(location.hash.match(/m=(8|9|10|11|12|all|s11)/)||[])[1]||'12';
+var q=(location.hash.match(/m=(8|9|10|11|12|all)/)||[])[1]||'12';
 draw(q);
 })();
 
