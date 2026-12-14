@@ -289,7 +289,7 @@ $('copy').onclick=async()=>{const miss=[];
  const txt=build();try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
  logIt();say('복사되었습니다. 잔디에 Ctrl+V 로 붙여넣으세요')};
 /* 자동 집계용 기록: 접수번호·유형·단계 등 업무 항목만 보냅니다(고객명·연락처·자유 입력 본문은 보내지 않음) */
-const LOG_URL='';
+const LOG_URL='https://script.google.com/macros/s/AKfycbwZ9O5rsqwOMjSTfuFE6DogdzWjBKyuMiFgDq_qFeCvN0Y9vXeSKD1JEcv2eJXJZps/exec';
 function logIt(){if(!LOG_URL)return;try{let r;
  if(mode=='v'){r={kind:'접수',no:$('nno').checked?'없음':$('no').value.trim(),center:val('scope'),urgent:$('urg').checked?1:0,firm:$('frm').checked?1:0,repeat:$('rpt').checked?1:0,types:types()}}
  else{const rs=$('res').value;try{localStorage.setItem('croom',val('croom'))}catch(e){}r={kind:'답변',no:$('cnn').checked?'없음':$('cno').value.trim(),center:val('croom')||'미지정',stage:val('stage'),acts:vals('acts').join(','),who:$('who').value.trim(),xfer:$('xfer').checked?1:0,resLen:rs.replace(/\s/g,'').length,score:meter()}}
@@ -297,7 +297,7 @@ function logIt(){if(!LOG_URL)return;try{let r;
 const FEE_SRC='../yusang-x4k9p/?embed=1';let feeLoaded=false;
 function feeOpen(o){if(o&&!feeLoaded){$('feeFrame').src=FEE_SRC;feeLoaded=true}$('fee').classList.toggle('open',o);$('dim').classList.toggle('on',o)}
 $('feeBtn').onclick=()=>feeOpen(true);$('feeClose').onclick=()=>feeOpen(false);$('dim').onclick=()=>{feeOpen(false);dashOpen(false)};
-const DASH_SRC='../dash-r6w2m/?embed=1&v=20261130b';let dashLoaded=false;
+const DASH_SRC='../dash-r6w2m/?embed=1&v=20261214a';let dashLoaded=false;
 function dashOpen(o){if(o&&!dashLoaded){$('dshFrame').src=DASH_SRC;dashLoaded=true}$('dsh').classList.toggle('open',o);$('dim').classList.toggle('on',o)}
 $('dashBtn').onclick=()=>{feeOpen(false);dashOpen(true)};$('dshClose').onclick=()=>dashOpen(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){feeOpen(false);dashOpen(false)}});
