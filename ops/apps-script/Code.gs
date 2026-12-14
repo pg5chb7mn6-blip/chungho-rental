@@ -18,7 +18,7 @@ var CONFIG = {
   "REPLY_TO": "12181640@chungho.com",
   "SITE": "https://www.niceeng-rental.co.kr",
   "PHONE": "010-8717-5749",
-  "KAKAO": "https://open.kakao.com/o/suMB3nEh",
+  "KAKAO": "https://pf.kakao.com/_jFyxmX/chat",
   "BIZ_LINE": "나이스엔지니어링(주) · 청호나이스 제품 판매점(대리점) · 대표 강응구 · 사업자등록번호 433-81-01168"
 };
 /* config:end */
