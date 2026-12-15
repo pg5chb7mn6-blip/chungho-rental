@@ -305,7 +305,7 @@
       "published": "2026-12-13",
       "modified": "2026-12-13",
       "layout": ["crumb", "h1", "lead", "figure", "fit", "specs", "variants", "compare_table", "install", "faq", "cta", "related"],
-      "product_ld": true,
+      "product_ld": false,
       "titles": {
         "specs": "한눈에 보는 사양",
         "variants": "모델번호와 판매 구성",
@@ -790,7 +790,7 @@
       "published": "2026-12-13",
       "modified": "2026-12-13",
       "layout": ["crumb", "h1", "lead", "figure", "fit", "specs", "variants", "compare_table", "install", "faq", "cta", "related"],
-      "product_ld": true,
+      "product_ld": false,
       "titles": {
         "specs": "한눈에 보는 사양",
         "variants": "모델번호와 판매 구성",
