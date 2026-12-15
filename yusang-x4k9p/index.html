@@ -286,14 +286,33 @@ function quote() {
   const ps = svc === 'guide' ? [] : rows.map(r => ({ r, p: part(r.code) })).filter(x => x.p).map(x => ({ ...x.p, qty: x.r.qty || 1, sum: x.p.krw * (x.r.qty || 1) }));
   const partSum = ps.reduce((s, p) => s + p.sum, 0);
   const missing = svc === 'guide' ? 0 : rows.filter(r => norm(r.code) && !part(r.code)).length;
-  return { base, ps, partSum, missing, total: base + partSum };
+  /* 택배발송: 고객 안내는 택배비 3,000원 고정, 나머지 차액은 부품비로 합산 (합계 불변) */
+  const SHIP_FIXED = 3000;
+  const fold = svc === 'ship' && base > SHIP_FIXED;
+  const showBase = fold ? SHIP_FIXED : base;
+  const showParts = fold ? partSum + (base - SHIP_FIXED) : partSum;
+  /* 부품별 금액에도 차액을 비례 배분(100원 단위, 끝수는 첫 부품에) → 부품별 합 = 표시 부품비 */
+  let psShow = ps.map(p => ({ ...p, show: p.sum }));
+  if (fold && psShow.length) {
+    const extra = base - SHIP_FIXED;
+    let used = 0;
+    psShow.forEach(p => { const add = partSum > 0 ? Math.floor(extra * p.sum / partSum / 100) * 100 : 0; p.show = p.sum + add; used += add; });
+    psShow[0].show += extra - used;
+  }
+  return { base, ps, psShow, partSum, missing, total: base + partSum, fold, showBase, showParts };
 }
 function renderSlip() {
   const q = quote();
-  let h = `<div class="row"><span>${SVC[svc]} <small style="color:var(--muted)">(${SVC_DESC[svc]}, VAT 포함)</small></span><span class="num">${won(q.base)}</span></div>`;
+  let h = q.fold
+    ? `<div class="row"><span>택배비 <small style="color:var(--muted)">(VAT 포함)</small></span><span class="num">${won(q.showBase)}</span></div>`
+    : `<div class="row"><span>${SVC[svc]} <small style="color:var(--muted)">(${SVC_DESC[svc]}, VAT 포함)</small></span><span class="num">${won(q.base)}</span></div>`;
   if (svc !== 'guide') {
-    h += `<div class="row"><span>부품비 (실비)</span><span class="num">${q.ps.length ? won(q.partSum) : '-'}</span></div>`;
-    h += q.ps.map(p => `<div class="row minor"><span>${esc(p.name)} (${esc(p.code)})${p.qty > 1 ? ' × ' + p.qty : ''}</span><span class="num">${won(p.sum)}</span></div>`).join('');
+    h += q.fold
+      ? `<div class="row"><span>부품비</span><span class="num">${won(q.showParts)}</span></div>`
+      : `<div class="row"><span>부품비 (실비)</span><span class="num">${q.ps.length ? won(q.partSum) : '-'}</span></div>`;
+    h += (q.fold ? q.psShow : q.ps).map(p => q.fold
+      ? `<div class="row minor"><span>${esc(p.name)}${p.qty > 1 ? ' × ' + p.qty : ''}</span><span class="num">${won(p.show)}</span></div>`
+      : `<div class="row minor"><span>${esc(p.name)} (${esc(p.code)})${p.qty > 1 ? ' × ' + p.qty : ''}</span><span class="num">${won(p.sum)}</span></div>`).join('');
     if (q.missing) h += `<div class="row minor warn"><span>단가를 찾지 못한 코드 ${q.missing}개는 합계에서 빠졌습니다</span><span></span></div>`;
   }
   h += `<div class="row sum"><span>합계</span><span class="num">${won(q.total)}</span></div>`;
@@ -309,8 +328,14 @@ document.querySelectorAll('[data-svc]').forEach(b => b.addEventListener('click',
 $('reset').addEventListener('click', () => { rows = [{ code: '', qty: 1 }]; renderRows(); setSvc('repair'); $('copyFallback').hidden = true; });
 $('copy').addEventListener('click', () => {
   const q = quote();
-  const lines = ['[에코백스 유상서비스 요금 안내]', `서비스: ${SVC[svc]} (${SVC_DESC[svc]})`, `서비스 요금: ${won(q.base)} (VAT 포함)`];
-  if (svc !== 'guide' && q.ps.length) { lines.push(`부품비: ${won(q.partSum)}`); q.ps.forEach(p => lines.push(` · ${p.name} (${p.code})${p.qty > 1 ? ' × ' + p.qty : ''} ${won(p.sum)}`)); }
+  const lines = ['[에코백스 유상서비스 요금 안내]'];
+  if (q.fold) {
+    lines.push(`택배비: ${won(q.showBase)} (VAT 포함)`, `부품비: ${won(q.showParts)}`);
+    q.psShow.forEach(p => lines.push(` · ${p.name}${p.qty > 1 ? ' × ' + p.qty : ''} ${won(p.show)}`));
+  } else {
+    lines.push(`서비스: ${SVC[svc]} (${SVC_DESC[svc]})`, `서비스 요금: ${won(q.base)} (VAT 포함)`);
+    if (svc !== 'guide' && q.ps.length) { lines.push(`부품비: ${won(q.partSum)}`); q.ps.forEach(p => lines.push(` · ${p.name} (${p.code})${p.qty > 1 ? ' × ' + p.qty : ''} ${won(p.sum)}`)); }
+  }
   lines.push(`합계: ${won(q.total)}`, '※ 결제는 문자로 보내드리는 카드결제 링크로만 가능합니다.');
   const t = lines.join('\n'), fb = $('copyFallback'), toast = $('toast');
   const done = () => { toast.textContent = '복사했습니다. 문자에 붙여넣으세요.'; setTimeout(() => toast.textContent = '', 3000); };
