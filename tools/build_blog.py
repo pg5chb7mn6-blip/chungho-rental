@@ -55,6 +55,9 @@ def parse_front_matter(raw, path):
         key, _, val = line.partition(":")
         key = key.strip()
         val = val.strip()
+        # preset: "?c=..." 처럼 따옴표로 감싼 값은 따옴표를 벗긴다(링크 href 가 깨지지 않게)
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in "\"'":
+            val = val[1:-1].strip()
         meta[key] = val if val else []
     return meta, body.strip()
 
