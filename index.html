@@ -457,8 +457,8 @@ footer p{margin-top:11px;line-height:1.8;max-width:540px}
   .tbar{border-top:2px solid #152030;padding:14px 0 0}
   .tstat{display:block!important}.tstat .k{color:#666}.tstat .v.big{color:#1E63D0}
   .psheet{display:block;padding:22px 0 14px;border-bottom:2px solid #152030;margin-bottom:14px}
-  .psheet h1{font-size:21px;font-weight:800}
-  .psheet p{font-size:12px;color:#555;margin-top:6px}
+  .psheet .pt{font-size:21px;font-weight:800;color:#000}
+  .psheet p:not(.pt){font-size:12px;color:#555;margin-top:6px}
 }
 .more{border-top:1px solid var(--line-2)}
 .more>summary{cursor:pointer;list-style:none;text-align:center;padding:24px 16px;font-weight:700;color:var(--blue);font-size:15px}
@@ -723,7 +723,15 @@ details.xs-n p{margin-top:6px}
 .hx-tile.in .hx-art img{transform:translateY(2%) scale(1.18)}.hx-tile:hover .hx-art img{transform:scale(1.22)}
 .tape{box-shadow:none}.tape.show{box-shadow:0 -14px 44px rgba(21,32,48,.3)}
 .hx-tile,#promo,#quote,#start,#contact{scroll-margin-top:72px}
-.pname{min-height:2.8em}.pprice{flex-wrap:nowrap;white-space:nowrap}
+[hidden]{display:none!important}
+.pcolors{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pcolors button{font:inherit;font-size:12px;min-height:32px;padding:0 10px;border-radius:99px;border:1px solid #D2D2D7;background:#fff;color:#424245;cursor:pointer}
+.pcolors button[aria-pressed=true]{border-color:#1D1D1F;color:#1D1D1F;font-weight:700;box-shadow:inset 0 0 0 1px #1D1D1F}
+.pcolors.one{font-size:12px;color:#6E6E73}
+.pmore{display:block;margin:22px auto 0;min-height:48px;padding:0 26px;border-radius:99px;border:1px solid #D2D2D7;background:#fff;color:#1D1D1F;font:inherit;font-weight:700;cursor:pointer}
+.pmore:hover{border-color:#1D1D1F}
+.stale{margin:0 0 18px;padding:14px 18px;border-radius:14px;background:#FFF6E5;color:#6B4300;font-size:14px;line-height:1.6}
+.pcard .pname{min-height:0;flex:0 0 auto}.pcard .pprice{margin-top:auto;padding-top:14px}.pprice{flex-wrap:nowrap;white-space:nowrap}
 .hx-links a{padding:10px 0}.xs-chips button{padding:11px 14px}.xs-seg button{padding:12px 4px}
 @media(max-width:760px){.pprice .now{font-size:16.5px}.pprice .was{font-size:10.5px}.pprice{gap:4px}.xs-foot{padding-inline:18px}}
 </style>
@@ -817,22 +825,22 @@ details.xs-n p{margin-top:6px}
   <article class="hx-tile wide rv" id="water">
     <div class="hx-k">정수기 · <b>The M</b></div><h2>물 한 잔에도<br>얼음이 따라옵니다.</h2>
     <div class="hx-links"><a href="#water" data-xp="water">제품 펼쳐보기</a><a href="https://www.niceeng-rental.co.kr/?c=%EA%B0%9C%EC%9D%B8&s=S&m=%EB%B0%A9%EB%AC%B8%EA%B4%80%EB%A6%AC&o=60&g=%EC%96%BC%EC%9D%8C%EC%A0%95%EC%88%98%EA%B8%B0#quote" data-qp="c=%EA%B0%9C%EC%9D%B8&amp;s=S&amp;m=%EB%B0%A9%EB%AC%B8%EA%B4%80%EB%A6%AC&amp;o=60&amp;g=%EC%96%BC%EC%9D%8C%EC%A0%95%EC%88%98%EA%B8%B0">월 렌탈료 보기</a></div>
-    <div class="hx-art" data-code="Z10652"><img alt="청호나이스 얼음정수기 The M" decoding="async" hidden><svg viewBox="0 0 400 400" role="img" aria-label="청호나이스 얼음정수기 The M"><use href="#prod-purifier" width="400" height="400"/></svg></div>
+    <div class="hx-art" data-code="Z10652"><img alt="청호나이스 얼음정수기 The M" width="520" height="520" decoding="async" hidden><svg viewBox="0 0 400 400" role="img" aria-label="청호나이스 얼음정수기 The M"><use href="#prod-purifier" width="400" height="400"/></svg></div>
   </article>
   <article class="hx-tile dark rv" id="air">
     <div class="hx-k">공기청정기 · <b>서밋 타워</b></div><h2>보이지 않는 곳까지<br>맑게.</h2>
     <div class="hx-links"><a href="#air" data-xp="air">제품 펼쳐보기</a><a href="https://www.niceeng-rental.co.kr/?c=%EA%B0%9C%EC%9D%B8&s=S&m=%EB%B0%A9%EB%AC%B8%EA%B4%80%EB%A6%AC&o=60&g=%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0#quote" data-qp="c=%EA%B0%9C%EC%9D%B8&amp;s=S&amp;m=%EB%B0%A9%EB%AC%B8%EA%B4%80%EB%A6%AC&amp;o=60&amp;g=%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0">월 렌탈료 보기</a></div>
-    <div class="hx-art" data-code="Z24275"><img alt="청호나이스 공기청정기 서밋 타워" decoding="async" hidden><svg viewBox="0 0 400 400" role="img" aria-label="청호나이스 공기청정기 서밋 타워"><use href="#prod-air" width="400" height="400"/></svg></div>
+    <div class="hx-art" data-code="Z24275"><img alt="청호나이스 공기청정기 서밋 타워" width="520" height="520" decoding="async" hidden><svg viewBox="0 0 400 400" role="img" aria-label="청호나이스 공기청정기 서밋 타워"><use href="#prod-air" width="400" height="400"/></svg></div>
   </article>
   <article class="hx-tile warm rv" id="sleep">
     <div class="hx-k">매트리스 · <b>마이 드림</b></div><h2>잠자리도<br>관리받는 시대.</h2>
     <div class="hx-links"><a href="#sleep" data-xp="sleep">제품 펼쳐보기</a><a href="https://www.niceeng-rental.co.kr/?c=%EA%B0%9C%EC%9D%B8&s=S&m=%EB%B0%A9%EB%AC%B8%EA%B4%80%EB%A6%AC&o=60&g=%28%ED%99%88%EC%BC%80%EC%96%B4%29%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4#quote" data-qp="c=%EA%B0%9C%EC%9D%B8&amp;s=S&amp;m=%EB%B0%A9%EB%AC%B8%EA%B4%80%EB%A6%AC&amp;o=60&amp;g=%28%ED%99%88%EC%BC%80%EC%96%B4%29%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4">월 렌탈료 보기</a></div>
-    <div class="hx-art" data-code="M07001"><img alt="청호나이스 매트리스 마이 드림" decoding="async" hidden><svg viewBox="0 0 400 400" role="img" aria-label="청호나이스 매트리스 마이 드림"><use href="#prod-mattress" width="400" height="400"/></svg></div>
+    <div class="hx-art" data-code="M07001"><img alt="청호나이스 매트리스 마이 드림" width="520" height="520" decoding="async" hidden><svg viewBox="0 0 400 400" role="img" aria-label="청호나이스 매트리스 마이 드림"><use href="#prod-mattress" width="400" height="400"/></svg></div>
   </article>
   <article class="hx-tile  rv" id="bidet">
     <div class="hx-k">비데 · <b>B600 PLUS</b></div><h2>가장 작은 공간의<br>가장 큰 차이.</h2>
     <div class="hx-links"><a href="#bidet" data-xp="bidet">제품 펼쳐보기</a><a href="https://www.niceeng-rental.co.kr/?c=%EA%B0%9C%EC%9D%B8&s=S&m=%EB%B0%A9%EB%AC%B8%EA%B4%80%EB%A6%AC&o=60&g=%EB%B9%84%EB%8D%B0%EA%B5%B0#quote" data-qp="c=%EA%B0%9C%EC%9D%B8&amp;s=S&amp;m=%EB%B0%A9%EB%AC%B8%EA%B4%80%EB%A6%AC&amp;o=60&amp;g=%EB%B9%84%EB%8D%B0%EA%B5%B0">월 렌탈료 보기</a></div>
-    <div class="hx-art" data-code="Z21069"><img alt="청호나이스 비데 B600 PLUS" decoding="async" hidden><svg viewBox="0 0 400 400" role="img" aria-label="청호나이스 비데 B600 PLUS"><use href="#prod-bidet" width="400" height="400"/></svg></div>
+    <div class="hx-art" data-code="Z21069"><img alt="청호나이스 비데 B600 PLUS" width="520" height="520" decoding="async" hidden><svg viewBox="0 0 400 400" role="img" aria-label="청호나이스 비데 B600 PLUS"><use href="#prod-bidet" width="400" height="400"/></svg></div>
   </article>
   <article class="hx-tile cool rv" id="office">
     <div class="hx-k">사무실 · 매장</div><h2>인원이 많을수록<br>선택이 중요합니다.</h2>
@@ -858,7 +866,9 @@ details.xs-n p{margin-top:6px}
     <h2 id="promoTitle">이달의 행사 제품</h2>
     <p>이번 달 행사 규정이 적용된 전략상품입니다. 카드를 누르면 해당 조건 그대로 견적이 시작됩니다.</p>
   </div>
+  <p class="stale" id="staleNote" role="status" hidden></p>
   <div class="pgrid" id="pgrid"></div>
+  <button type="button" class="pmore" id="pmore" hidden></button>
   <div class="halfbox">
     <h3>12월 렌탈료 반값(50%) 할인</h3>
     <p>아래 제품을 의무사용기간별로 계약하시면 표시된 개월 동안 월 렌탈료가 50% 할인됩니다.</p>
@@ -985,7 +995,7 @@ details.xs-n p{margin-top:6px}
 </div>
 
 <div class="tape" id="tape">
-  <div class="psheet"><h1>렌탈 견적서</h1><p id="pmeta"></p></div>
+  <div class="psheet"><p class="pt">렌탈 견적서</p><p id="pmeta"></p></div>
   <div class="hint" id="hint" style="display:none"></div>
   <div class="tlist" id="tlist" style="display:none"></div>
   <div class="tbar">
@@ -1060,7 +1070,7 @@ const iconOf=g=> g.includes('얼음')?ICONS.ice
   :g.includes('비데')?ICONS.bidet
   :(g.includes('정수')||g.includes('연수')||g.includes('급수')||g.includes('카페'))?ICONS.water:ICONS.etc;
 const IMG = window.PRODUCT_IMAGES || {};
-const imgTag = (code,cls)=> IMG[code] ? `<img src="${IMG[code]}" alt="" loading="lazy">` : '';
+const imgTag = (code,cls)=> IMG[code] ? `<img src="${IMG[code]}" alt="" width="520" height="520" loading="lazy" decoding="async">` : '';
 
 /* ── 상태 ─────────────────────────────────────────── */
 let DATA = window.RENTAL_DATA;
@@ -1117,28 +1127,58 @@ function promoItems(){
   });
   return out.sort((a,b)=>b.off-a.off);
 }
+/* 이름 끝 괄호가 색상일 때만 떼어 낸다. (33평)·(쾌변+건조) 같은 사양 괄호는 그대로 둔다. */
+const COLOR_RE=/\s*\(((?=[^()]*(?:BEIGE|TITAN|LAVENDER|PEACH|BLACK|WHITE|GRAY|GREY|BROWN|베이지|블랙|화이트|브라운|그레이|라벤더|피치|티탄))[^()]*)\)\s*$/i;
+const COLOR_KO={'OATMEAL BEIGE':'오트밀 베이지','TITAN':'티탄','LAVENDER':'라벤더','PEACH':'피치','BLACK':'블랙','WHITE':'화이트','BLUE BLACK':'블루 블랙'};
+function splitColor(n){const m=n.match(COLOR_RE);return m?{base:n.replace(COLOR_RE,'').trim(),color:COLOR_KO[m[1].trim().toUpperCase()]||m[1].trim()}:{base:n.trim(),color:''};}
+function groupPromo(items){
+  const g=new Map();
+  items.forEach(i=>{
+    const c=splitColor(i.p[2]), k=[c.base,i.best.rule,i.best.ob,i.best.ins,i.best.f[0]].join('|');
+    if(!g.has(k)) g.set(k,{...i,base_name:c.base,colors:[]});
+    if(c.color) g.get(k).colors.push({pi:i.pi,name:c.color});
+  });
+  return [...g.values()];
+}
+const PROMO_FIRST=10;
+let promoAll=false;
+/* 요금표가 가리키는 달이 지났는지(한국 시간) — 새 요금표를 넣기 전까지 안내 문구를 바꾼다 */
+function monthStale(){
+  const m=/(\d{4})년\s*(\d{1,2})월/.exec(DATA.month||''); if(!m) return false;
+  const k=new Date(Date.now()+9*3600e3);
+  return k.getUTCFullYear()*12+k.getUTCMonth()+1 > +m[1]*12 + +m[2];
+}
 function renderHero(){
-  const items=promoItems();
+  const items=groupPromo(promoItems()), stale=monthStale();
+  el('staleNote').hidden=!stale;
+  if(stale) el('staleNote').textContent=DATA.month+' 요금표 기준으로 보여드리고 있습니다. 이번 달 요금과 행사 조건은 상담할 때 다시 확인해 드립니다.';
+  const hb=document.querySelector('.halfbox'); if(hb) hb.hidden=stale;
   el('hsPromo').textContent=items.length+'종';
   el('hsOff').textContent=(items.length?Math.round(items[0].off*100):0)+'%';
   el('heroMonth').textContent=(DATA.month||'당월')+' 전략상품 프로모션';
   el('promoTitle').textContent=(DATA.month||'이달')+' 행사 제품';
-  el('pgrid').innerHTML=items.map(i=>{
+  el('pgrid').innerHTML=items.map((i,n)=>{
     const g=DATA.g[i.p[3]];
-    return `<article class="pcard" data-pi="${i.pi}" data-rule="${i.best.rule}" data-ob="${i.best.ob}" data-ins="${i.best.ins}">
+    return `<article class="pcard" ${n>=PROMO_FIRST&&!promoAll?'hidden ':''}data-pi="${i.pi}" data-rule="${i.best.rule}" data-ob="${i.best.ob}" data-ins="${i.best.ins}">
       <div class="pimg"><span class="pbadge">*당월행사 제품</span>
         ${i.base?`<span class="poffbadge num">${Math.round(i.off*100)}%</span>`:''}
         ${imgTag(i.p[0])||iconOf(g)}</div>
       <div class="pbody">
         <div class="pcat">${g}</div>
-        <div class="pname">${i.p[2]}</div>
+        <div class="pname">${i.base_name}</div>
+        ${i.colors.length>1?`<div class="pcolors" role="group" aria-label="색상">${i.colors.map((c,x)=>`<button type="button" data-pi="${c.pi}" aria-pressed="${x===0}">${c.name}</button>`).join('')}</div>`:i.colors.length?`<div class="pcolors one">${i.colors[0].name}</div>`:''}
         <div class="pprice">${i.base?`<span class="was num">${won(i.base*1000)}</span>`:''}
           <span class="now num">${won(i.best.f[0]*1000)}</span><span class="u">/ 월</span></div>
         <div class="pterm num">의무 ${i.best.ob}개월 · ${isSelf(i.best)?'자가관리':'방문관리 '+i.best.ins+'개월'} · 등록비 0원</div>
         <button class="pgo">이 조건으로 견적</button>
       </div></article>`;
   }).join('');
+  const more=el('pmore'), rest=items.length-PROMO_FIRST;
+  more.hidden=promoAll||rest<=0; more.textContent='행사 제품 '+rest+'개 더 보기';
+  more.onclick=()=>{promoAll=true;const h=[...el('pgrid').querySelectorAll('.pcard[hidden]')];h.forEach(x=>x.hidden=false);more.hidden=true;h[0]&&h[0].querySelector('.pgo').focus({preventScroll:true});};
   el('pgrid').querySelectorAll('.pcard').forEach(c=>{
+    c.querySelectorAll('.pcolors button').forEach(b=>b.onclick=()=>{
+      c.dataset.pi=b.dataset.pi; c.querySelectorAll('.pcolors button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
     c.querySelector('.pgo').onclick=()=>{
       const pi=+c.dataset.pi;
       const r=IDX.byProd[pi].find(x=>x.rule===c.dataset.rule&&x.ob==c.dataset.ob&&x.ins==c.dataset.ins);
