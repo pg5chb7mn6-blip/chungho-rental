@@ -292,12 +292,12 @@ function quote() {
   const showBase = fold ? SHIP_FIXED : base;
   const showParts = fold ? partSum + (base - SHIP_FIXED) : partSum;
   /* 부품별 금액에도 차액을 비례 배분(100원 단위, 끝수는 첫 부품에) → 부품별 합 = 표시 부품비 */
-  let psShow = ps.map(p => ({ ...p, show: p.sum }));
+  let psShow = ps.slice().sort((a, b) => String(a.code).localeCompare(String(b.code))).map(p => ({ ...p, show: p.sum }));
   if (fold && psShow.length) {
     const extra = base - SHIP_FIXED;
     let used = 0;
     psShow.forEach(p => { const add = partSum > 0 ? Math.floor(extra * p.sum / partSum / 100) * 100 : 0; p.show = p.sum + add; used += add; });
-    psShow[0].show += extra - used;
+    { let top = psShow[0]; psShow.forEach(p => { if (p.sum > top.sum) top = p; }); top.show += extra - used; }
   }
   return { base, ps, psShow, partSum, missing, total: base + partSum, fold, showBase, showParts };
 }
